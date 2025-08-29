@@ -1,5 +1,7 @@
 from memora_vault.utils.printing import print_cyan
 from memora_vault.utils.question import ask_question
+
+
 def create_s3_storage_config():
     bucket_name = None
     region = None

@@ -2,8 +2,11 @@ from memora_vault.utils.printing import print_error, print_info, print_success, 
 from memora_vault.works.db_types.mysql import create_mysql_work_config
 from memora_vault.works.storage.storage import create_storage_config
 from memora_vault.utils.question import ask_question
+from pydantic import BaseModel, Field
 import json
 import os
+
+
 db_types = [
     "sqlite",
     "mysql",
@@ -52,3 +55,9 @@ def create_new_work():
     
 
     
+def list_works():
+    works = []
+    for file in os.listdir("."):
+        if file.endswith(".json"):
+            works.append(file.replace(".json", ""))
+    return works
