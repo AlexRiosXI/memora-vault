@@ -2,8 +2,10 @@ import argparse
 from memora_vault.run import Run
 from memora_vault.apis.aws import get_aws_credentials
 
+from memora_vault.utils.logger import run_logger
+
 def main():
-    print("Running memora vault")
+    
     parser = argparse.ArgumentParser(prog="memora-vault", description="Herramienta CLI para backups de MySQL")
     subparsers = parser.add_subparsers(dest="command",required=True)
 
@@ -13,6 +15,7 @@ def main():
     args = parser.parse_args()
 
     if args.command == "run":
+        run_logger.info("Running memora vault")
         run = Run(args.file_name)
         run.run_work()
 
