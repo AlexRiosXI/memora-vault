@@ -1,7 +1,7 @@
 from memora_vault.utils.printing import print_cyan, print_info
 from memora_vault.utils.question import ask_question
 from memora_vault.works.storage.file_system import create_file_system_storage_config, execute_file_system_storage_work
-from memora_vault.works.storage.s3 import create_s3_storage_config
+from memora_vault.works.storage.s3 import create_s3_storage_config, execute_s3_storage_work
 
 def create_storage_config():
     storage = []
@@ -37,4 +37,4 @@ def execute_storage_work(work_config: dict, dump: bytes):
         if storage["type"] == "fs":
             execute_file_system_storage_work(storage, dump, work_config["work_name"])
         elif storage["type"] == "s3":
-            print_info(f"Uploading dump to {storage['type']}")
+            execute_s3_storage_work(storage, dump, work_config["work_name"])

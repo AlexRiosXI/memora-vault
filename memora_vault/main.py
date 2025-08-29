@@ -1,5 +1,6 @@
 import argparse
 from memora_vault.run import Run
+from memora_vault.apis.aws import get_aws_credentials
 
 def main():
     print("Running memora vault")

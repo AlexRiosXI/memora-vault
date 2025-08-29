@@ -1,6 +1,7 @@
 from memora_vault.utils.printing import print_cyan
 from memora_vault.utils.question import ask_question
-
+from memora_vault.apis.aws import upload_bytes_to_s3
+from memora_vault.utils.redundancy import get_file_name
 
 def create_s3_storage_config():
     bucket_name = None
@@ -13,3 +14,8 @@ def create_s3_storage_config():
         "bucket_name": bucket_name,
         "region": region
     }
+
+def execute_s3_storage_work(storage_config: dict, dump: bytes, work_name: str):
+    print_cyan("Uploading dump to s3")
+    file_name = get_file_name(work_name)
+    upload_bytes_to_s3(storage_config["bucket_name"], file_name, dump, storage_config["region"])
